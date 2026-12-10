@@ -107,6 +107,7 @@
 }
 
 .hero-sky {
+  inset: -8px;
   background: linear-gradient(180deg, #0b0a0f 0%, #151016 56%, #342023 100%);
 }
 
@@ -150,12 +151,23 @@
 }
 
 .hero-title {
+  width: min(100%, 1140px);
+  height: 1.25em;
   margin: 0;
   font-size: clamp(32px, 5.15vw, 72px);
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: 0;
   text-wrap: balance;
+}
+
+.hero-tech-desktop {
+  display: block;
+  height: 100%;
+}
+
+.hero-tech-mobile {
+  display: none;
 }
 
 .hero-description {
@@ -168,15 +180,19 @@
   text-wrap: balance;
 }
 
-.hero-cta {
+.hero-cta-magnet {
+  margin-top: clamp(16px, 1.8vw, 26px);
+}
+
+.hero-cta.specular-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  margin-top: clamp(14px, 1.5vw, 22px);
-  border: 1px solid rgb(255 255 255 / 8%);
+  min-height: 48px;
+  margin: 0;
+  border: 1px solid rgb(145 202 255 / 24%);
   border-radius: 999px;
-  padding: clamp(2px, 0.4vw, 7px) clamp(16px, 2.5vw, 36px);
+  padding: 12px clamp(24px, 2.5vw, 36px);
   background: #0e69c5;
   color: #fff;
   font-size: clamp(10px, 1.4vw, 18px);
@@ -195,18 +211,25 @@
 
 .hero-mountains {
   position: absolute;
-  inset: auto 0 20%;
-  height: 24%;
+  inset: 56% -36px -20px;
+  overflow: hidden;
+}
+
+.hero-mountains-image {
+  object-fit: cover;
+  object-position: 75% top;
 }
 
 .hero-dunes {
   position: absolute;
-  inset: auto 0 0;
-  height: 37%;
+  inset: auto -36px -20px;
+  height: calc(37% + 20px);
+  overflow: hidden;
 }
 
 .hero-dunes-image {
-  object-fit: fill;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .hero-bottom-fade {
@@ -278,9 +301,27 @@
   }
 
   .hero-title {
-    max-width: 12ch;
+    width: 100%;
+    max-width: 390px;
+    height: 2.65em;
     font-size: clamp(30px, 7.6vw, 44px);
     line-height: 1.25;
+  }
+
+  .hero-tech-desktop {
+    display: none;
+  }
+
+  .hero-tech-mobile {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    height: 100%;
+  }
+
+  .hero-tech-mobile > .tech-text {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
   }
 
   .hero-description {
@@ -290,19 +331,22 @@
     line-height: 1.7;
   }
 
-  .hero-cta {
-    min-height: 44px;
+  .hero-cta-magnet {
     margin-top: 22px;
-    padding: 10px 24px;
+  }
+
+  .hero-cta.specular-button {
+    min-height: 48px;
+    padding: 12px 24px;
     font-size: 14px;
   }
 
   .hero-dunes {
-    height: 29%;
+    height: calc(29% + 20px);
   }
 
   .hero-mountains {
-    bottom: 18%;
+    top: 58%;
   }
 
   .hero-dunes-image {

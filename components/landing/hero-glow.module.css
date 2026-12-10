@@ -16,8 +16,8 @@
 
 .light {
   position: absolute;
-  bottom: 36%;
-  height: 50%;
+  bottom: 0;
+  height: 86%;
   will-change: transform, opacity;
   animation:
     breathe 14s ease-in-out infinite,
@@ -47,7 +47,9 @@
     transparent 80%
   );
   /* Em fase oposta ao azul: quando um acende, o outro apaga. */
-  animation-delay: -7s, -11s;
+  animation-delay:
+    -7s,
+    -11s;
 }
 
 @keyframes breathe {

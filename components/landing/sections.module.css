@@ -1,0 +1,512 @@
+/*
+ * Secções da landing page (Figma: "Xtreme Innovation — Home (Desktop)").
+ * Valores do design a 1403px; abaixo disso as grelhas encolhem e as
+ * colunas empilham.
+ */
+
+/* ---------- Base partilhada ---------- */
+
+.container {
+  width: 100%;
+  max-width: calc(1195px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  --gutter: clamp(24px, 7.4vw, 104px);
+}
+
+.display {
+  font-family: var(--font-audiowide), sans-serif;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.eyebrow {
+  color: #f26b1d;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.sectionTitle {
+  composes: display;
+  color: #fff;
+  font-size: clamp(40px, 4.3vw, 60px);
+}
+
+.sectionLead {
+  max-width: 720px;
+  color: #b8b8c2;
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.5;
+}
+
+.card {
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 4%);
+}
+
+.cardTitle {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.cardText {
+  color: #b8b8c2;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+}
+
+/* ---------- Quem somos ---------- */
+
+.about {
+  padding-block: 65px 120px;
+  background: linear-gradient(#130d15, #000);
+  color: #fff;
+  text-align: center;
+}
+
+.aboutTitle {
+  composes: display;
+  font-size: clamp(40px, 4.3vw, 60px);
+}
+
+.aboutText {
+  max-width: 834px;
+  margin: 26px auto 0;
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 600;
+  line-height: normal;
+}
+
+/* ---------- Digitalizar (manifesto) ---------- */
+
+.manifesto {
+  position: relative;
+  min-height: 635px;
+  overflow: hidden;
+  background: #000;
+  container-type: inline-size;
+}
+
+.manifestoText {
+  position: relative;
+  z-index: 1;
+  padding: 231px 24px 0;
+  color: #fff;
+  font-size: clamp(28px, 3.15vw, 44px);
+  font-weight: 600;
+  line-height: normal;
+  text-align: center;
+}
+
+/*
+ * Planeta com aro de luz: no design o círculo (1523px) começa 421px abaixo
+ * do topo e o SVG tem 14.48% de margem para o desfoque. A largura escala
+ * com a secção; o topo do círculo fica sempre a 421px.
+ */
+.manifestoGlow {
+  position: absolute;
+  top: calc(421px - 15.72cqw);
+  left: 50%;
+  width: 140cqw;
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- Serviços ---------- */
+
+.services {
+  padding-block: 120px;
+  background: #0b0a0d;
+}
+
+.servicesInner {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.serviceCard {
+  composes: card;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 300px;
+  padding: 32px;
+}
+
+.serviceIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgb(242 107 29 / 15%);
+}
+
+/* ---------- Projectos ---------- */
+
+.projects {
+  padding-block: 120px;
+  background: #121014;
+}
+
+.projectCard {
+  composes: card;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.projectCover {
+  display: flex;
+  align-items: flex-end;
+  height: 200px;
+  padding: 0 0 24px 28px;
+  background: linear-gradient(152deg, #f26b1d 0%, #1f1433 71.4%);
+}
+
+.projectCoverBlue {
+  background: linear-gradient(152deg, #0e69c5 0%, #140f29 71.4%);
+}
+
+.projectTag {
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: rgb(0 0 0 / 35%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.projectBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px 28px 32px;
+}
+
+/* ---------- 100% Moçambicana ---------- */
+
+.mozambique {
+  padding-block: 100px;
+  background: linear-gradient(90deg, #f26b1d, #bf400f);
+  color: #fff;
+}
+
+.mozambiqueInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px 40px;
+}
+
+.mozambiqueKicker {
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 500;
+}
+
+.mozambiqueTitle {
+  composes: display;
+  margin-top: 12px;
+  font-size: clamp(38px, 4.6vw, 64px);
+}
+
+.mozambiqueText {
+  flex: 1 1 340px;
+  max-width: 460px;
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.5;
+}
+
+/* ---------- Contacto ---------- */
+
+.contact {
+  padding-block: 120px;
+  background: #fff;
+  color: #000;
+}
+
+.contactInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 56px 80px;
+}
+
+.contactInfo {
+  display: flex;
+  flex: 0 1 460px;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contactTitle {
+  composes: display;
+  font-size: clamp(34px, 3.15vw, 44px);
+  line-height: 1.2;
+}
+
+.contactLead {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.contactDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 16px;
+}
+
+.contactDetails dt {
+  font-size: 14px;
+}
+
+.contactDetails dd {
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.contactDetails a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contactDetails a:hover {
+  color: #0e69c5;
+}
+
+.form {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 20px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 24px;
+  padding: clamp(0px, 2.9vw, 40px);
+  background: rgb(255 255 255 / 4%);
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: rgb(192 192 192 / 30%);
+  color: #000;
+  font: inherit;
+  font-size: 16px;
+  line-height: normal;
+}
+
+.input::placeholder {
+  color: rgb(0 0 0 / 45%);
+}
+
+.input:focus-visible {
+  outline: 2px solid #0e69c5;
+  outline-offset: 2px;
+}
+
+select.input {
+  appearance: none;
+  padding-right: 44px;
+  background-image: linear-gradient(45deg, transparent 50%, #000 50%),
+    linear-gradient(135deg, #000 50%, transparent 50%);
+  background-position:
+    calc(100% - 22px) 50%,
+    calc(100% - 17px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+select.input:invalid {
+  color: rgb(0 0 0 / 45%);
+}
+
+textarea.input {
+  height: 140px;
+  resize: vertical;
+}
+
+.submit {
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 28px;
+  background: #0e69c5;
+  color: #fff;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.submit:hover {
+  background: #117bdc;
+  box-shadow: 0 0 24px rgb(14 105 197 / 35%);
+}
+
+.submit:focus-visible {
+  outline: 2px solid #0e69c5;
+  outline-offset: 3px;
+}
+
+.formNote {
+  color: rgb(0 0 0 / 65%);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------- Rodapé ---------- */
+
+.footer {
+  padding-block: 72px 40px;
+  background: #050507;
+  color: #b8b8c2;
+}
+
+.footerTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.footerBrand {
+  display: flex;
+  max-width: 340px;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footerLogo {
+  width: 234px;
+  height: auto;
+}
+
+.footerTagline {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.footerSocials {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.footerSocials a {
+  display: flex;
+  color: #fff;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.footerSocials a:hover {
+  color: #ff974e;
+  transform: translateY(-2px);
+}
+
+.footerColumns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 96px;
+}
+
+.footerColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footerHeading {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.footerColumn ul {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 15px;
+}
+
+.footerColumn a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.footerColumn a:hover {
+  color: #fff;
+}
+
+.footerDivider {
+  height: 1px;
+  margin-block: 48px;
+  border: 0;
+  background: rgb(255 255 255 / 10%);
+}
+
+.footerBase {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 14px;
+}
+
+.footer a:focus-visible,
+.contactDetails a:focus-visible {
+  outline: 2px solid #81c0ff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}

@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "@heroui/styles";
-@import "./landing.css";
 
 @custom-variant dark (&:is(.dark *));
 
