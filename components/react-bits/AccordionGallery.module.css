@@ -1,0 +1,209 @@
+.root {
+  display: flex;
+  width: 100%;
+  height: var(--ag-height);
+  gap: var(--ag-gap);
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+  /* power3.out */
+  --ag-ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.panel {
+  position: relative;
+  display: block;
+  min-width: 0;
+  flex: 1 1 0;
+  overflow: hidden;
+  border-radius: var(--ag-radius);
+  background: #0a0713;
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / 80%);
+  cursor: pointer;
+  outline: none;
+  transform: rotateY(var(--ag-rot, 0deg));
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  transition:
+    flex-grow var(--ag-duration) var(--ag-ease),
+    transform var(--ag-duration) var(--ag-ease),
+    box-shadow 0.2s ease;
+  will-change: flex-grow, transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.panel:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--ag-accent),
+    0 10px 30px -18px rgb(0 0 0 / 80%);
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.media {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--ag-media-size);
+  height: 100%;
+  transition:
+    transform var(--ag-duration) var(--ag-ease),
+    filter var(--ag-duration) var(--ag-ease);
+  will-change: transform, filter;
+}
+
+.panel[data-gray="true"]:not([data-active="true"]) .media {
+  filter: grayscale(1);
+}
+
+.media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Gradiente inferior + escurecimento dos painéis inactivos. */
+.overlay,
+.overlay::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.overlay {
+  background: linear-gradient(
+    180deg,
+    transparent 30%,
+    color-mix(in srgb, var(--ag-overlay) 85%, transparent) 100%
+  );
+}
+
+.overlay::after {
+  content: "";
+  background: var(--ag-overlay);
+  opacity: 0.35;
+  transition: opacity var(--ag-duration) var(--ag-ease);
+}
+
+.panel[data-active="true"] .overlay::after {
+  opacity: 0;
+}
+
+.badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  color: var(--ag-text);
+  pointer-events: none;
+}
+
+.label {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.bar {
+  width: 3px;
+  height: 26px;
+  flex: 0 0 auto;
+  margin-top: 2px;
+  border-radius: 3px;
+  background: var(--ag-accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--ag-accent) 60%, transparent);
+}
+
+.text {
+  display: flex;
+  min-width: 0;
+  max-width: 520px;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ag-text);
+  text-shadow: 0 2px 14px rgb(0 0 0 / 55%);
+}
+
+.title {
+  overflow: hidden;
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Rótulo: só no painel activo (sai em 60% da duração, entra com stagger). */
+.bar,
+.text {
+  opacity: 0;
+  transform: translateX(-14px);
+  transition:
+    opacity calc(var(--ag-duration) * 0.6) var(--ag-ease),
+    transform calc(var(--ag-duration) * 0.6) var(--ag-ease);
+}
+
+.panel[data-active="true"] .bar,
+.panel[data-active="true"] .text {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--ag-duration);
+}
+
+.panel[data-active="true"] .text {
+  transition-delay: var(--ag-stagger);
+}
+
+/* Ecrãs estreitos: painéis empilhados, todos legíveis. */
+@media (max-width: 640px) {
+  .root {
+    height: auto;
+    flex-direction: column;
+    perspective: none;
+  }
+
+  .panel {
+    min-height: 240px;
+    flex-grow: 0 !important;
+    transform: none;
+  }
+
+  .media {
+    width: 100%;
+    transform: translate(-50%, -50%) !important;
+    filter: none !important;
+  }
+
+  .overlay::after {
+    opacity: 0 !important;
+  }
+
+  .bar,
+  .text {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .media,
+  .overlay::after,
+  .bar,
+  .text {
+    transition: none;
+  }
+}

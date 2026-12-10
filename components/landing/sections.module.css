@@ -210,39 +210,32 @@
   padding-block: 120px;
 }
 
-.projectCard {
-  composes: card;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+/* Galeria acordeão (React Bits) com os projectos. */
+.projectGallery {
+  margin-top: 8px;
 }
 
-.projectCover {
-  display: flex;
-  align-items: flex-end;
-  height: 200px;
-  padding: 0 0 24px 28px;
-  background: linear-gradient(152deg, #f26b1d 0%, #1f1433 71.4%);
+.projectIndex {
+  font-family: var(--font-audiowide), sans-serif;
+  font-size: 28px;
+  opacity: 0.85;
 }
 
-.projectCoverBlue {
-  background: linear-gradient(152deg, #0e69c5 0%, #140f29 71.4%);
+.projectText {
+  color: #e4e4ea;
+  font-size: 16px;
+  line-height: 1.5;
+  text-shadow: none;
 }
 
 .projectTag {
+  align-self: flex-start;
   border-radius: 999px;
   padding: 6px 12px;
   background: rgb(0 0 0 / 35%);
   color: #fff;
   font-size: 14px;
   font-weight: 500;
-}
-
-.projectBody {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 28px 28px 32px;
 }
 
 /* ---------- 100% Moçambicana ---------- */

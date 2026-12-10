@@ -4,6 +4,7 @@ import Image from "next/image";
 
 import styles from "./sections.module.css";
 
+import AccordionGallery from "@/components/react-bits/AccordionGallery";
 import BlurText from "@/components/react-bits/BlurText";
 import MagicBento from "@/components/react-bits/MagicBento";
 import ScrollFloat from "@/components/react-bits/ScrollFloat";
@@ -29,18 +30,21 @@ const services = [
 const projects = [
   {
     title: "Livaningo Construções",
+    image: "/landing/project-livaningo.jpg",
     tag: "Gestão empresarial",
     text: "Sistemas de gestão de frotas e de gestão de obras e armazéns, à medida da operação do cliente.",
     blue: false,
   },
   {
     title: "FitLife",
+    image: "/landing/project-fitlife.jpg",
     tag: "Saúde e fitness",
     text: "Sistema de gestão de ginásios: membros, planos, pagamentos e acompanhamento de treinos.",
     blue: false,
   },
   {
     title: "O seu projecto aqui",
+    image: "/landing/project-proximo.jpg",
     tag: "O próximo é seu",
     text: "Tem uma ideia ou um processo para digitalizar? Fale connosco e vamos construí-lo juntos.",
     blue: true,
@@ -147,21 +151,32 @@ export function ProjectsSection() {
           />
         </header>
 
-        <ul className={styles.cardGrid}>
-          {projects.map((project) => (
-            <li key={project.title} className={styles.projectCard}>
-              <div
-                className={`${styles.projectCover} ${project.blue ? styles.projectCoverBlue : ""}`}
-              >
+        <AccordionGallery
+          accentColor="#f26b1d"
+          ariaLabel="Projectos"
+          className={styles.projectGallery}
+          defaultIndex={0}
+          items={projects.map((project, i) => ({
+            label: project.title,
+            image: project.image,
+            alt: "",
+            background: project.blue
+              ? "linear-gradient(152deg, #0e69c5 0%, #140f29 71.4%)"
+              : "linear-gradient(152deg, #f26b1d 0%, #1f1433 71.4%)",
+            badge: (
+              <span className={styles.projectIndex}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+            ),
+            content: (
+              <>
                 <span className={styles.projectTag}>{project.tag}</span>
-              </div>
-              <div className={styles.projectBody}>
-                <h3 className={styles.cardTitle}>{project.title}</h3>
-                <p className={styles.cardText}>{project.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+                <span className={styles.projectText}>{project.text}</span>
+              </>
+            ),
+          }))}
+          overlayColor="#0b0a0d"
+        />
       </div>
     </section>
   );
