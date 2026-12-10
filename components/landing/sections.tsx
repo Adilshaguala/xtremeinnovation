@@ -1,6 +1,12 @@
+import type { ReactNode } from "react";
+
 import Image from "next/image";
 
 import styles from "./sections.module.css";
+
+import BlurText from "@/components/react-bits/BlurText";
+import MagicBento from "@/components/react-bits/MagicBento";
+import ScrollFloat from "@/components/react-bits/ScrollFloat";
 
 const services = [
   {
@@ -41,17 +47,25 @@ const projects = [
   },
 ];
 
+/** Fundo contínuo partilhado pelas secções escuras (transparentes). */
+export function DarkFlow({ children }: { children: ReactNode }) {
+  return <div className={styles.darkFlow}>{children}</div>;
+}
+
 export function AboutSection() {
   return (
     <section aria-labelledby="sobre-title" className={styles.about} id="sobre">
       <div className={styles.container}>
-        <h2 className={styles.aboutTitle} id="sobre-title">
-          Quem somos
-        </h2>
-        <p className={styles.aboutText}>
-          A XTREME INNOVATION, LDA. é uma startup moçambicana dedicada à venda
-          de soluções digitais, consultoria e inovação tecnológica.
-        </p>
+        <ScrollFloat
+          className={styles.aboutTitle}
+          id="sobre-title"
+          text="Quem somos"
+        />
+        <ScrollFloat
+          as="p"
+          className={styles.aboutText}
+          text="A XTREME INNOVATION, LDA. é uma startup moçambicana dedicada à venda de soluções digitais, consultoria e inovação tecnológica."
+        />
       </div>
     </section>
   );
@@ -60,19 +74,16 @@ export function AboutSection() {
 export function ManifestoSection() {
   return (
     <section className={styles.manifesto}>
-      <p className={styles.manifestoText}>
-        Digitalizar e inovar é a nossa identidade
-      </p>
-      {/* eslint-disable-next-line @next/next/no-img-element -- SVG decorativo com filtros */}
-      <img
-        alt=""
-        aria-hidden="true"
-        className={styles.manifestoGlow}
-        height={1964}
-        loading="lazy"
-        src="/landing/digitalizar-glow.svg"
-        width={1964}
-      />
+      <div className={styles.manifestoText}>
+        {/* Sobe por trás do planeta: o texto fica abaixo da camada dele. */}
+        <BlurText
+          className={styles.manifestoTitle}
+          delay={150}
+          direction="bottom"
+          rootMargin="0px 0px -30% 0px"
+          text="Digitalizar e inovar é a nossa identidade"
+        />
+      </div>
     </section>
   );
 }
@@ -86,26 +97,29 @@ export function ServicesSection() {
     >
       <div className={`${styles.container} ${styles.servicesInner}`}>
         <header className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle} id="servicos-title">
-            Serviços
-          </h2>
-          <p className={styles.sectionLead}>
-            Soluções completas em Tecnologias de Informação e Comunicação, do
-            diagnóstico ao suporte contínuo.
-          </p>
+          <ScrollFloat
+            className={styles.sectionTitle}
+            id="servicos-title"
+            text="Serviços"
+          />
+          <ScrollFloat
+            as="p"
+            className={styles.sectionLead}
+            text="Soluções completas em Tecnologias de Informação e Comunicação, do diagnóstico ao suporte contínuo."
+          />
         </header>
 
-        <ul className={styles.cardGrid}>
+        <MagicBento cardClassName={styles.serviceCard}>
           {services.map((service) => (
-            <li key={service.title} className={styles.serviceCard}>
+            <div key={service.title} className={styles.serviceBody}>
               <div aria-hidden="true" className={styles.serviceIcon}>
                 <Image alt="" height={28} src={service.icon} width={28} />
               </div>
               <h3 className={styles.cardTitle}>{service.title}</h3>
               <p className={styles.cardText}>{service.text}</p>
-            </li>
+            </div>
           ))}
-        </ul>
+        </MagicBento>
       </div>
     </section>
   );
@@ -121,12 +135,16 @@ export function ProjectsSection() {
       <div className={`${styles.container} ${styles.servicesInner}`}>
         <header className={styles.sectionHeader}>
           <p className={styles.eyebrow}>PORTEFÓLIO</p>
-          <h2 className={styles.sectionTitle} id="projectos-title">
-            Projectos
-          </h2>
-          <p className={styles.sectionLead}>
-            Alguns dos sistemas que estamos a construir para os nossos clientes.
-          </p>
+          <ScrollFloat
+            className={styles.sectionTitle}
+            id="projectos-title"
+            text="Projectos"
+          />
+          <ScrollFloat
+            as="p"
+            className={styles.sectionLead}
+            text="Alguns dos sistemas que estamos a construir para os nossos clientes."
+          />
         </header>
 
         <ul className={styles.cardGrid}>
@@ -155,12 +173,17 @@ export function MozambiqueSection() {
       <div className={`${styles.container} ${styles.mozambiqueInner}`}>
         <div>
           <p className={styles.mozambiqueKicker}>É nossa cena</p>
-          <p className={styles.mozambiqueTitle}>100% Moçambicana</p>
+          <ScrollFloat
+            as="p"
+            className={styles.mozambiqueTitle}
+            text="100% Moçambicana"
+          />
         </div>
-        <p className={styles.mozambiqueText}>
-          Criada em Maputo, por talentos moçambicanos, para resolver desafios
-          reais das empresas e instituições do nosso país.
-        </p>
+        <ScrollFloat
+          as="p"
+          className={styles.mozambiqueText}
+          text="Criada em Maputo, por talentos moçambicanos, para resolver desafios reais das empresas e instituições do nosso país."
+        />
       </div>
     </section>
   );

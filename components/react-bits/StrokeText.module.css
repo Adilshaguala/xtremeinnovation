@@ -1,0 +1,62 @@
+.root {
+  display: flex;
+  justify-content: center;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.strokeChar {
+  stroke-dasharray: var(--sk-dash);
+}
+
+/* Antes de entrar no ecrã: nada desenhado, nada preenchido. */
+.root[data-state="out"] .strokeChar {
+  stroke-dashoffset: var(--sk-dash);
+}
+
+.root[data-state="out"] .fill {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* Traço: ease power2.out, com atraso por letra (inline). */
+.root[data-state="in"] .strokeChar {
+  animation: draw var(--sk-draw) cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+/* Preenchimento "wipe" da esquerda: ease power2.inOut. */
+.root[data-state="in"] .fill {
+  animation: wipe var(--sk-fill) cubic-bezier(0.455, 0.03, 0.515, 0.955)
+    var(--sk-fill-delay) both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--sk-dash);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}

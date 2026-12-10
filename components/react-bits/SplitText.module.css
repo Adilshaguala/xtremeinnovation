@@ -1,0 +1,44 @@
+.root {
+  overflow: hidden;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* As palavras não partem a meio: só quebram entre palavras. */
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.root[data-state="out"] .char {
+  opacity: 0;
+  transform: translateY(var(--st-distance));
+}
+
+/* "rise" com ease power3.out. */
+.root[data-state="in"] .char {
+  animation: rise var(--st-duration) cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--st-distance));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

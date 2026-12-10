@@ -1,0 +1,29 @@
+<svg width="1403" height="435" viewBox="0 0 1403 435" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_f_90_863)">
+<circle cx="701.5" cy="982.1" r="718" stroke-width="87" stroke="#FF3A00"/>
+</g>
+<circle cx="701.5" cy="982.1" r="761.5" fill="#130D15"/>
+<g filter="url(#filter1_f_90_863)">
+<circle cx="701.5" cy="982.1" r="752" stroke-width="19" stroke="#0E5BA9"/>
+</g>
+<g filter="url(#filter2_f_90_863)">
+<circle cx="701.5" cy="982.1" r="756" stroke-width="11" stroke="#AE4B2E"/>
+</g>
+<defs>
+<filter id="filter0_f_90_863" x="-280.6" y="-3.05176e-05" width="1964.2" height="1964.2" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="110.3" result="effect1_foregroundBlur_90_863"/>
+</filter>
+<filter id="filter1_f_90_863" x="-160.3" y="120.3" width="1723.6" height="1723.6" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="50.15" result="effect1_foregroundBlur_90_863"/>
+</filter>
+<filter id="filter2_f_90_863" x="-157.8" y="122.8" width="1718.6" height="1718.6" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="48.9" result="effect1_foregroundBlur_90_863"/>
+</filter>
+</defs>
+</svg>

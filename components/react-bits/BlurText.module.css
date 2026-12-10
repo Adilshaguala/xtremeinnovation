@@ -1,0 +1,51 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.piece {
+  display: inline-block;
+  will-change: transform, filter, opacity;
+}
+
+.root[data-state="out"] .piece {
+  opacity: 0;
+  filter: blur(var(--bt-blur));
+  transform: translateY(var(--bt-from));
+}
+
+/*
+ * Keyframes do React Bits: blur 10 -> 5 -> 0, opacidade 0 -> 0.5 -> 1 e
+ * y -50 -> 5 -> 0 (o 5px é a pequena ultrapassagem da mola).
+ */
+.root[data-state="in"] .piece {
+  animation: blur-in var(--bt-duration) cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+@keyframes blur-in {
+  0% {
+    opacity: 0;
+    filter: blur(var(--bt-blur));
+    transform: translateY(var(--bt-from));
+  }
+  50% {
+    opacity: 0.5;
+    filter: blur(var(--bt-blur-half));
+    transform: translateY(var(--bt-overshoot));
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}

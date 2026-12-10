@@ -6,6 +6,8 @@ import { useState } from "react";
 
 import styles from "./sections.module.css";
 
+import ScrollFloat from "@/components/react-bits/ScrollFloat";
+
 const CONTACT_EMAIL = "info@xtremeinnovation.co.mz";
 
 const serviceOptions = [
@@ -51,12 +53,16 @@ export function ContactSection() {
       <div className={`${styles.container} ${styles.contactInner}`}>
         <div className={styles.contactInfo}>
           <p className={styles.eyebrow}>CONTACTO</p>
-          <h2 className={styles.contactTitle} id="contacto-title">
-            Vamos levar o seu negócio mais longe
-          </h2>
-          <p className={styles.contactLead}>
-            Conte-nos o que precisa e enviamos uma proposta à medida.
-          </p>
+          <ScrollFloat
+            className={styles.contactTitle}
+            id="contacto-title"
+            text="Vamos levar o seu negócio mais longe"
+          />
+          <ScrollFloat
+            as="p"
+            className={styles.contactLead}
+            text="Conte-nos o que precisa e enviamos uma proposta à medida."
+          />
           <dl className={styles.contactDetails}>
             <div>
               <dt>Email</dt>

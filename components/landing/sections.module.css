@@ -73,11 +73,22 @@
   gap: 24px;
 }
 
+/*
+ * Fundo único e contínuo de "Quem somos" até "Projectos": as secções são
+ * transparentes para o scroll não mostrar costuras de cor entre elas.
+ */
+.darkFlow {
+  background: linear-gradient(#130d15 0, #0b0a0d 650px, #0b0a0d 100%);
+}
+
 /* ---------- Quem somos ---------- */
 
 .about {
-  padding-block: 65px 120px;
-  background: linear-gradient(#130d15, #000);
+  display: flex;
+  min-height: 650px;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 96px;
   color: #fff;
   text-align: center;
 }
@@ -97,47 +108,73 @@
 
 /* ---------- Digitalizar (manifesto) ---------- */
 
+/*
+ * "Digitalizar" e "Serviços" partilham um palco: o planeta ("buraco negro")
+ * fica por trás do conteúdo (z-index -1 dentro do palco isolado).
+ */
+.planetStage {
+  position: relative;
+  isolation: isolate;
+}
+
+.planetLayer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.planet {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: max(100vw, 760px);
+  transform: translateX(-50%) translateY(70%);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+.planetImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
 .manifesto {
   position: relative;
   min-height: 635px;
-  overflow: hidden;
-  background: #000;
-  container-type: inline-size;
-}
-
-.manifestoText {
-  position: relative;
-  z-index: 1;
-  padding: 231px 24px 0;
-  color: #fff;
-  font-size: clamp(28px, 3.15vw, 44px);
-  font-weight: 600;
-  line-height: normal;
-  text-align: center;
 }
 
 /*
- * Planeta com aro de luz: no design o círculo (1523px) começa 421px abaixo
- * do topo e o SVG tem 14.48% de margem para o desfoque. A largura escala
- * com a secção; o topo do círculo fica sempre a 421px.
+ * z-index -2: abaixo da camada do planeta (-1). Como o planeta está fixo no
+ * fundo do ecrã, o texto surge por trás dele à medida que sobe no scroll.
  */
-.manifestoGlow {
-  position: absolute;
-  top: calc(421px - 15.72cqw);
-  left: 50%;
-  width: 140cqw;
-  max-width: none;
-  height: auto;
-  translate: -50% 0;
-  pointer-events: none;
-  user-select: none;
+.manifestoText {
+  position: relative;
+  z-index: -2;
+  padding: 200px 24px 0;
+}
+
+.manifestoTitle {
+  max-width: 14em;
+  margin-inline: auto;
+  color: #fff;
+  font-size: clamp(38px, 5.6vw, 84px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-align: center;
 }
 
 /* ---------- Serviços ---------- */
 
 .services {
+  position: relative;
   padding-block: 120px;
-  background: #0b0a0d;
 }
 
 .servicesInner {
@@ -148,11 +185,14 @@
 
 .serviceCard {
   composes: card;
+  min-height: 300px;
+  padding: 32px;
+}
+
+.serviceBody {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  min-height: 300px;
-  padding: 32px;
 }
 
 .serviceIcon {
@@ -168,7 +208,6 @@
 
 .projects {
   padding-block: 120px;
-  background: #121014;
 }
 
 .projectCard {

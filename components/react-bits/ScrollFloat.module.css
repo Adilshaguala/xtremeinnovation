@@ -1,0 +1,37 @@
+.root {
+  position: relative;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/*
+ * Cada palavra recorta os seus caracteres (no original é o título inteiro,
+ * numa linha). Assim funciona também em textos de várias linhas, e as
+ * palavras só quebram entre si. O padding evita cortar acentos e descendentes.
+ */
+.word {
+  display: inline-block;
+  margin-block: -0.12em;
+  padding-block: 0.12em;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.char {
+  display: inline-block;
+  transform-origin: 50% 0%;
+  will-change: transform, opacity;
+}
+
+/* Estado inicial até o primeiro cálculo do scroll. */
+.root[data-state="anim"] .char {
+  opacity: 0;
+}
