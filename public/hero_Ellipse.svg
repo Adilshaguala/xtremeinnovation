@@ -1,0 +1,20 @@
+<svg width="3884" height="3736" viewBox="0 0 3884 3736" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_f_67_556)">
+<mask id="stroke0_67_556" fill="white">
+<path d="M3534 1868C3534 2706.37 2821.24 3386 1942 3386C1062.76 3386 350 2706.37 350 1868C350 1029.63 1062.76 350 1942 350C2821.24 350 3534 1029.63 3534 1868Z"/>
+</mask>
+<ellipse cx="1942" cy="1868" rx="1592" ry="1518" stroke-width="396" stroke="url(#paint0_radial_67_556)" mask="url(#stroke0_67_556)"/>
+</g>
+<defs>
+<filter id="filter0_f_67_556" x="0" y="0" width="3884" height="3736" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="175" result="effect1_foregroundBlur_67_556"/>
+</filter>
+<radialGradient id="paint0_radial_67_556" cx="0" cy="0" r="1" gradientTransform="matrix(1165.96 887.871 -1541.91 2023.14 1618.08 1987.67)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#AE4B2E"/>
+<stop offset="0.613631" stop-color="#DE551D"/>
+<stop offset="1" stop-color="#0457AF"/>
+</radialGradient>
+</defs>
+</svg>

@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+@import "./landing.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-brand: #0e69c5;
+}
+
+/* inline: a variável da fonte é definida no <body> pelo next/font */
+@theme inline {
+  --font-sans: var(--font-inter), sans-serif;
+  --font-mono: var(--font-fira-code), monospace;
+  --font-display: var(--font-audiowide), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
